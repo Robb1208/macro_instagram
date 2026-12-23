@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salon Zéro, la roulette entre amis</title>
+<meta name="description" content="Roulette européenne multijoueur, gratuite, en jetons fictifs. Crée une table et envoie le lien.">
+<meta name="theme-color" content="#0b2f28">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='%23b3202c'/><circle cx='20' cy='20' r='17' fill='none' stroke='%23f4ecdb' stroke-width='6' stroke-dasharray='9 8.8'/><circle cx='20' cy='20' r='11' fill='%23f7f0e1'/></svg>">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/peerjs.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-view="lobby">
+<header class="top">
+  <h1>Salon Zéro</h1>
+  <button id="invite" class="invite in-game" hidden title="Copier le lien d'invitation"><span>Table <b id="code"></b></span><em>Copier le lien</em></button>
+  <p id="net" class="net" role="status" hidden></p>
+  <div class="top-actions">
+    <button id="help-open">Règles</button>
+    <button id="mute" aria-pressed="false">Son activé</button>
+    <button id="leave" class="in-game">Quitter</button>
+  </div>
+</header>
+
+<main>
+  <section class="wheel-zone" aria-label="Roue">
+    <div id="wheel"></div>
+    <div id="plaque" class="plaque" aria-live="polite" hidden><b></b><span></span></div>
+  </section>
+
+  <section class="lobby" aria-label="Accueil">
+    <h2>Prends place,<br>la bille t'attend.</h2>
+    <p>Roulette européenne jusqu'à 8 joueurs. Crée une table, envoie le lien, jouez ensemble.</p>
+    <form id="lobby-form">
+      <label for="name">Ton nom à la table</label>
+      <input id="name" maxlength="14" autocomplete="nickname" placeholder="Joueur" required>
+      <button class="primary" value="create" id="create">Créer une table</button>
+      <div class="join">
+        <label for="join-code">Ou rejoindre avec un code</label>
+        <div><input id="join-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
+        <button value="join" id="join">Rejoindre</button></div>
+      </div>
+      <button value="solo" class="link" id="solo">Jouer seul</button>
+      <p id="lobby-msg" role="alert"></p>
+    </form>
+    <small>Jetons fictifs, sans valeur. Aucun argent réel.</small>
+  </section>
+
+  <section class="table in-game" aria-label="Table">
+    <ul id="seats" class="seats"></ul>
+    <div class="call">
+      <p id="phase" aria-live="polite"></p>
+      <p id="hint"></p>
+      <div class="timer"><i id="bar"></i></div>
+    </div>
+    <div id="board"></div>
+    <div class="last"><span>Derniers tirages</span><ol id="history"></ol></div>
+  </section>
+</main>
+
+<footer class="rail in-game">
+  <div class="money"><div><span>Solde</span><b id="balance"></b></div><div><span>Mises</span><b id="staked"></b></div></div>
+  <div id="rack" class="rack" role="radiogroup" aria-label="Valeur du jeton"></div>
+  <div class="acts">
+    <button id="undo">Annuler</button><button id="clear">Effacer</button><button id="rebet">Rejouer</button><button id="double">Doubler</button>
+  </div>
+  <button id="ready" class="primary"></button>
+</footer>
+
+<div id="duel" class="duel" role="dialog" aria-label="Quitte ou double" hidden>
+  <h3>Quitte ou double</h3>
+  <p id="duel-text"></p>
+  <div id="duel-cards" class="hand"></div>
+  <div class="duel-acts" id="duel-acts"><button data-c="red" class="pick red">Rouge</button><button data-c="black" class="pick black">Noir</button></div>
+  <button id="cash" class="link"></button>
+</div>
+
+<dialog id="help">
+  <h3>Comment jouer</h3>
+  <p>Choisis un jeton puis touche le tapis. Sur un trait ou un croisement, tu mises sur plusieurs numéros à la fois. Clic droit ou « Annuler » retire la dernière mise.</p>
+  <table>
+    <tr><td>Plein, 1 numéro</td><td>35 pour 1</td></tr><tr><td>Cheval, 2 numéros</td><td>17 pour 1</td></tr>
+    <tr><td>Transversale, 3 numéros</td><td>11 pour 1</td></tr><tr><td>Carré, 4 numéros</td><td>8 pour 1</td></tr>
+    <tr><td>Sixain, 6 numéros</td><td>5 pour 1</td></tr><tr><td>Douzaine ou colonne</td><td>2 pour 1</td></tr>
+    <tr><td>Rouge, noir, pair, impair, manque, passe</td><td>1 pour 1</td></tr>
+  </table>
+  <p>La première mise lance un compte à rebours de 30 secondes. La bille part plus tôt si tout le monde est prêt. Si le zéro sort, les chances simples perdent.</p>
+  <p><b>Quitte ou double.</b> Après un gain, devine la couleur de la carte suivante pour doubler ton bénéfice, jusqu'à 5 cartes. Une erreur et le bénéfice repart.</p>
+  <form method="dialog"><button class="primary">Compris</button></form>
+</dialog>
+<div id="toast" role="alert"></div>
+<noscript>Ce jeu a besoin de JavaScript.</noscript>
+</body>
+</html>

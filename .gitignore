@@ -47,5 +47,9 @@ outil-instagram/presets/
 # === REDIRECTION GITHUB PAGES ===
 !index.html
 
+# === ROULETTE MULTIJOUEUR ===
+!roulette/
+!roulette/**
+
 # === GITIGNORE lui-même ===
 !.gitignore
